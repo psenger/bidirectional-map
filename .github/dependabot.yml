@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Keep version updates disabled; applies assignees to security updates only
+    open-pull-requests-limit: 0
+    assignees:
+      - "psenger"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Keep version updates disabled; applies assignees to security updates only
+    open-pull-requests-limit: 0
+    assignees:
+      - "psenger"
