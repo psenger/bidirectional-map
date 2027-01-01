@@ -6,7 +6,7 @@
 
 **Zero-dependency bidirectional `Map` for JavaScript and Node.js — set once, look up from either side in O(1).**
 
-[![CI](https://github.com/psenger/bidirectional-map/actions/workflows/test.yml/badge.svg)](https://github.com/psenger/bidirectional-map/actions/workflows/test.yml) [![npm version](https://img.shields.io/npm/v/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![npm downloads](https://img.shields.io/npm/dm/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![Node >=22](https://img.shields.io/node/v/@psenger/bidirectional-map)](https://nodejs.org/) [![License: MIT](https://img.shields.io/npm/l/@psenger/bidirectional-map)](./LICENSE)
+[![CI](https://github.com/psenger/bidirectional-map/actions/workflows/ci.yml/badge.svg)](https://github.com/psenger/bidirectional-map/actions/workflows/ci.yml) [![npm version](https://img.shields.io/npm/v/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![npm downloads](https://img.shields.io/npm/dm/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![Node >=22](https://img.shields.io/node/v/@psenger/bidirectional-map)](https://nodejs.org/) [![License: MIT](https://img.shields.io/npm/l/@psenger/bidirectional-map)](./LICENSE)
 
 [Installation](#installation) • [Quick start](#quick-start) • [How it works](#how-it-works) • [API](#api) • [Contributing](./CONTRIBUTING.md)
 
