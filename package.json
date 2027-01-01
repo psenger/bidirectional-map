@@ -1,6 +1,6 @@
 {
   "name": "@psenger/bidirectional-map",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Zero-dependency bidirectional Map for JavaScript and Node.js with O(1) lookup from either key or value.",
   "main": "dist/index.js",
   "source": "src/com/cngr/bidirectionalmap/index.js",
