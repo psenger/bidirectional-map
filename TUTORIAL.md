@@ -1,21 +1,35 @@
-## Example Usage
+## Quick start
 
 ```javascript
-const bidiMap = new BiDirectionalMap();
-bidiMap.set(1, 2).set(3, 4);
-console.log (`Key(1) = Value(${bidiMap.get(1)})` );
-console.log (`Key(2) = Value(${bidiMap.get(2)})` );
-console.log (`Key(3) = Value(${bidiMap.get(3)})` );
-console.log (`Key(4) = Value(${bidiMap.get(4)})` );
-// Key(1) = Value(2)
-// Key(2) = Value(1)
-// Key(3) = Value(4)
-// Key(4) = Value(3)
-for( let [Key,Value] of bidiMap.entries()){
-    console.log(`Key(${Key}) = Value(${Value})`);
-}
-// Key(1) = Value(2)
-// Key(2) = Value(1)
-// Key(3) = Value(4)
-// Key(4) = Value(3)
+const BiDirectionalMap = require('@psenger/bidirectional-map')
+
+const map = new BiDirectionalMap()
+map.set('us', 1).set('uk', 44)
+
+console.log(map.get('us')) // 1
+console.log(map.get(1))    // 'us'
+console.log(map.get('uk')) // 44
+console.log(map.get(44))   // 'uk'
+```
+
+You can also initialize a map from an iterable of `[key, value]` pairs:
+
+```javascript
+const map = new BiDirectionalMap([
+  ['read', 1],
+  ['write', 2]
+])
+
+console.log(map.get('write')) // 2
+console.log(map.get(2))       // 'write'
+```
+
+Reassigning either side of an existing pair removes the stale inverse entry first:
+
+```javascript
+map.set('read', 10)
+
+console.log(map.get('read')) // 10
+console.log(map.get(10))     // 'read'
+console.log(map.has(1))      // false
 ```

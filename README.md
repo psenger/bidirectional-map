@@ -1,71 +1,90 @@
 <div align="center">
 
+<img src="./docs/assets/hero.png" alt="@psenger/bidirectional-map — Set once. Look up from either side in O(1)." width="100%" />
+
 # @psenger/bidirectional-map
 
-**Bidirectional key-value lookup — set once, look up from either side in O(1).**
+**Zero-dependency bidirectional `Map` for JavaScript and Node.js — set once, look up from either side in O(1).**
 
-[![CI](https://github.com/psenger/bidirectional-map/actions/workflows/test.yml/badge.svg)](https://github.com/psenger/bidirectional-map/actions/workflows/test.yml) [![npm version](https://img.shields.io/npm/v/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![npm downloads](https://img.shields.io/npm/dm/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![License: MIT](https://img.shields.io/npm/l/@psenger/bidirectional-map)](./LICENSE)
+[![CI](https://github.com/psenger/bidirectional-map/actions/workflows/test.yml/badge.svg)](https://github.com/psenger/bidirectional-map/actions/workflows/test.yml) [![npm version](https://img.shields.io/npm/v/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![npm downloads](https://img.shields.io/npm/dm/@psenger/bidirectional-map)](https://www.npmjs.com/package/@psenger/bidirectional-map) [![Node >=22](https://img.shields.io/node/v/@psenger/bidirectional-map)](https://nodejs.org/) [![License: MIT](https://img.shields.io/npm/l/@psenger/bidirectional-map)](./LICENSE)
 
-[Features](#features) • [Installation](#installation) • [Quick Start](#example-usage) • [API](#api) • [Contributing](./CONTRIBUTING.md)
+[Installation](#installation) • [Quick start](#quick-start) • [How it works](#how-it-works) • [API](#api) • [Contributing](./CONTRIBUTING.md)
 
 </div>
 
 ---
 
-A standard JavaScript `Map` only goes one direction. `BiDirectionalMap` registers both
-`A→B` and `B→A` in a single `set()` call — so `get(A)` returns `B` and `get(B)` returns
-`A` without managing a second structure yourself. It extends the native `Map`, so every
-method you already use (`get`, `has`, `delete`, `forEach`, iteration) works without
-modification. Zero runtime dependencies.
+A standard JavaScript `Map` only maps one way. `BiDirectionalMap` extends the native `Map` and stores both `key → value` and `value → key` in a single `set()` call, keeping pairs consistent when either side is reassigned.
 
-## Features
-
-- **One call, both directions.** `map.set(key, value)` registers the forward and reverse
-  mapping automatically — no second `set()` needed.
-- **Consistent pairs.** Assigning a key that already participates in a relationship removes
-  the stale pair first, keeping the map internally consistent.
-- **Full `Map` compatibility.** Extends the built-in `Map` — spread, destructuring,
-  `entries()`, `keys()`, `values()`, and `size` all work as-is.
+- **One call, both directions** — `map.set('us', 1)` enables both `map.get('us')` and `map.get(1)` in O(1).
+- **Consistent pairs** — Updating a key or value automatically removes the stale inverse mapping.
+- **Native `Map` behavior** — Works with `has`, `delete`, `forEach`, `entries`, `keys`, `values`, `size`, spread, and destructuring.
+- **Zero runtime dependencies** — Single small class built to CommonJS with Rollup.
 
 <!--START_SECTION:file:INSTALLATION.md-->
 ## Installation
 
 ```bash
-npm install @psenger/bidirectional-map--save
+npm install @psenger/bidirectional-map
 ```
 
-or
+Or with Yarn:
 
 ```bash
 yarn add @psenger/bidirectional-map
 ```
 
+Requires **Node.js 22 or later**.
+
 <!--END_SECTION:file:INSTALLATION.md-->
 
 <!--START_SECTION:file:TUTORIAL.md-->
-## Example Usage
+## Quick start
 
 ```javascript
-const bidiMap = new BiDirectionalMap();
-bidiMap.set(1, 2).set(3, 4);
-console.log (`Key(1) = Value(${bidiMap.get(1)})` );
-console.log (`Key(2) = Value(${bidiMap.get(2)})` );
-console.log (`Key(3) = Value(${bidiMap.get(3)})` );
-console.log (`Key(4) = Value(${bidiMap.get(4)})` );
-// Key(1) = Value(2)
-// Key(2) = Value(1)
-// Key(3) = Value(4)
-// Key(4) = Value(3)
-for( let [Key,Value] of bidiMap.entries()){
-    console.log(`Key(${Key}) = Value(${Value})`);
-}
-// Key(1) = Value(2)
-// Key(2) = Value(1)
-// Key(3) = Value(4)
-// Key(4) = Value(3)
+const BiDirectionalMap = require('@psenger/bidirectional-map')
+
+const map = new BiDirectionalMap()
+map.set('us', 1).set('uk', 44)
+
+console.log(map.get('us')) // 1
+console.log(map.get(1))    // 'us'
+console.log(map.get('uk')) // 44
+console.log(map.get(44))   // 'uk'
+```
+
+You can also initialize a map from an iterable of `[key, value]` pairs:
+
+```javascript
+const map = new BiDirectionalMap([
+  ['read', 1],
+  ['write', 2]
+])
+
+console.log(map.get('write')) // 2
+console.log(map.get(2))       // 'write'
+```
+
+Reassigning either side of an existing pair removes the stale inverse entry first:
+
+```javascript
+map.set('read', 10)
+
+console.log(map.get('read')) // 10
+console.log(map.get(10))     // 'read'
+console.log(map.has(1))      // false
 ```
 
 <!--END_SECTION:file:TUTORIAL.md-->
+
+## How it works
+
+Each `set(a, b)` call stores two entries in the underlying `Map`: `a → b` and `b → a`. Because of this:
+
+- `map.size` is **2x** the number of pairs.
+- `map.entries()` yields both directions (`[a, b]` and `[b, a]`).
+- Keys and values must be `string` or `number` primitives.
+- `Symbol.species` returns `Map` so derived operations return a standard `Map`.
 
 <!--START_SECTION:jsdoc-->
 ## API
@@ -73,11 +92,11 @@ for( let [Key,Value] of bidiMap.entries()){
 <a name="BiDirectionalMap"></a>
 
 ### BiDirectionalMap
-{BiDirectionalMap}
+BiDirectionalMap
 
 **Kind**: global class  
-**See**: [wikipedia](https://en.wikipedia.org/wiki/Bidirectional_map) for further information  
-**Version**: 1.0.6  
+**See**: [Wikipedia](https://en.wikipedia.org/wiki/Bidirectional_map) for further information  
+**Version**: 1.0.9  
 
 * [BiDirectionalMap](#BiDirectionalMap)
     * [new BiDirectionalMap([props])](#new_BiDirectionalMap_new)
@@ -92,20 +111,20 @@ for( let [Key,Value] of bidiMap.entries()){
 
 | Param | Type | Description |
 | --- | --- | --- |
-| [props] | <code>Iterable</code> | An Iterable object whose elements are key-value pairs (arrays with two elements, e.g. [[ 1, ['one','two'] ],[ 2, ['three'] ]]). Each key-value pair is added to the new Map; null values are treated as undefined. |
+| [props] | <code>Iterable</code> | An iterable of `[key, value]` pairs (e.g. `[['us', 1], ['uk', 44]]`). Each pair is registered in both directions. |
 
 <a name="BiDirectionalMap+set"></a>
 
 #### biDirectionalMap.set(key, value) ⇒ [<code>BiDirectionalMap</code>](#BiDirectionalMap)
-Sets the value for the key in the Map object. Overriding the parent `set` and returns the Map
-object. Only works with `String` or `Numbers.
+Sets a bidirectional relationship between `key` and `value`, removing any stale
+mapping involving either side first. Only `string` and `number` values are supported.
 
 **Kind**: instance method of [<code>BiDirectionalMap</code>](#BiDirectionalMap)  
 
 | Param | Type | Description |
 | --- | --- | --- |
-| key | <code>string</code> \| <code>number</code> | The key of the element to add to the `BiDirectionalMap` object. |
-| value | <code>string</code> \| <code>number</code> | The value of the element to add to the `BiDirectionalMap` object. |
+| key | <code>string</code> \| <code>number</code> | The first member of the pair. |
+| value | <code>string</code> \| <code>number</code> | The second member of the pair. |
 
 <a name="BiDirectionalMap.Symbol.species"></a>
 
@@ -115,6 +134,17 @@ Overwrite BiDirectionalMap species to the parent Map constructor
 **Kind**: static property of [<code>BiDirectionalMap</code>](#BiDirectionalMap)  
 
 <!--END_SECTION:jsdoc-->
+
+## Development
+
+```bash
+npm install
+npm run test:lint   # StandardJS linter
+npm test            # Jest unit tests with coverage
+npm run build       # Clean, bundle dist/, and regenerate README.md
+```
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branching workflow, pull request checklist, and coding conventions. Report vulnerabilities per [SECURITY.md](./SECURITY.md).
 
 ## License
 
@@ -147,8 +177,8 @@ SOFTWARE.
 
 <div align="center">
 
-**A minimal, zero-dependency bidirectional Map for JavaScript and Node.js.**
+**Built for fast, consistent two-way lookups with zero dependencies.**
 
-[Report a bug](https://github.com/psenger/bidirectional-map/issues) • [Contributing](./CONTRIBUTING.md) • [npm](https://www.npmjs.com/package/@psenger/bidirectional-map)
+[Report a bug](https://github.com/psenger/bidirectional-map/issues) • [Contributing](./CONTRIBUTING.md) • [npm package](https://www.npmjs.com/package/@psenger/bidirectional-map)
 
 </div>
