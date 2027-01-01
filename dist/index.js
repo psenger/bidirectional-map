@@ -5,14 +5,13 @@
  */
 
 /**
- * Bi Directional Map is a Map, in which the keys and values are registered pointing to each
- * other ( a binary relationship ). EG A->B and B->A. This is a Advanced Data Type and is some times
- * called an Associative Data Structure.
- * @version 1.0.6
- * @see {@link https://en.wikipedia.org/wiki/Bidirectional_map|wikipedia} for further information
- * @param {Iterable} [props] - An Iterable object whose elements are key-value pairs (arrays with two elements, e.g. [[ 1, ['one','two'] ],[ 2, ['three'] ]]). Each key-value pair is added to the new Map; null values are treated as undefined.
+ * A bidirectional Map where keys and values reference each other (A->B and B->A),
+ * providing O(1) lookup in either direction. Extends the native JavaScript Map.
+ * @version 1.0.9
+ * @see {@link https://en.wikipedia.org/wiki/Bidirectional_map|Wikipedia} for further information
+ * @param {Iterable} [props] - An iterable of `[key, value]` pairs (e.g. `[['us', 1], ['uk', 44]]`). Each pair is registered in both directions.
  * @constructs BiDirectionalMap
- * @class {BiDirectionalMap}
+ * @class BiDirectionalMap
  */
 class BiDirectionalMap extends Map {
   /**
@@ -33,11 +32,11 @@ class BiDirectionalMap extends Map {
   }
 
   /**
-   * Sets the value for the key in the Map object. Overriding the parent `set` and returns the Map
-   * object. Only works with `String` or `Numbers.
+   * Sets a bidirectional relationship between `key` and `value`, removing any stale
+   * mapping involving either side first. Only `string` and `number` values are supported.
    * @override
-   * @param {string|number} key - The key of the element to add to the `BiDirectionalMap` object.
-   * @param {string|number} value - The value of the element to add to the `BiDirectionalMap` object.
+   * @param {string|number} key - The first member of the pair.
+   * @param {string|number} value - The second member of the pair.
    * @returns {BiDirectionalMap}
    */
   set (key, value) {

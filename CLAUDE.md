@@ -45,9 +45,9 @@ It maintains a one-to-one symmetric relationship: calling `set(A, B)` stores bot
 
 ## Release workflow
 
-Releases go via `main` branch. The flow is: PR from `dev` → `main`, then on `main` run `npm version patch|minor -m "..."`, then `npm publish --access public`. After publishing, merge `main` back into `dev`.
+This repository uses a `main`-only workflow. On `main`, run `npm version patch|minor -m "..."`, then `npm publish --access public`.
 
-The `version` lifecycle script automatically builds and stages `dist/`, and `postversion` pushes the tag.
+The `version` lifecycle script automatically builds and stages `dist/`, and `postversion` pushes the commit and tag.
 
 ## Code style
 

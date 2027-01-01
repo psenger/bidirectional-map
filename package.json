@@ -1,7 +1,7 @@
 {
   "name": "@psenger/bidirectional-map",
   "version": "1.0.9",
-  "description": "Bi Directional Map ( BIDI Map ) for NodeJS",
+  "description": "Zero-dependency bidirectional Map for JavaScript and Node.js with O(1) lookup from either key or value.",
   "main": "dist/index.js",
   "source": "src/com/cngr/bidirectionalmap/index.js",
   "scripts": {
@@ -40,13 +40,17 @@
     "url": "https://github.com/psenger/bidirectional-map/issues"
   },
   "keywords": [
-    "bidirectionalmap",
-    "bidirectional",
-    "bi-directional",
-    "bi-directional-map",
-    "bidi",
-    "bidi map",
-    "adt"
+    "bidirectional-map",
+    "bimap",
+    "two-way-map",
+    "inverse-map",
+    "reverse-lookup",
+    "bijection",
+    "map",
+    "data-structure",
+    "zero-dependency",
+    "javascript",
+    "nodejs"
   ],
   "homepage": "https://github.com/psenger/bidirectional-map#readme",
   "devDependencies": {
